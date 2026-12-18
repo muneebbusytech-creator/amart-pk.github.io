@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amart Blog – Practical Home &amp; Lifestyle Guides for Pakistan</title>
+  <meta name="description" content="Practical home, kitchen, organising and gifting guides for Pakistani homes, brought to you by Amart.">
+  <meta name="theme-color" content="#0f766e">
+  <style>
+    :root {
+      --bg: #f8fafb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #5b6676;
+      --border: #e4e8ec;
+      --accent: #0f766e;
+      --accent-dark: #0b5d57;
+      --radius: 14px;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .site-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: border-color .2s, background .2s;
+    }
+
+    .site-link:hover {
+      border-color: var(--accent);
+      background: #f0faf8;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+      padding-bottom: 72px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #cfd7de;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Featured image */
+    .card-media {
+      margin: 0;
+      aspect-ratio: 5 / 3;
+      overflow: hidden;
+      background: #eef2f4;
+    }
+
+    .card-media svg,
+    .card-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+
+    .card:hover .card-media svg,
+    .card:hover .card-media img { transform: scale(1.04); }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 22px 24px 24px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .btn {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-block;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: background .2s;
+    }
+
+    .btn:hover { background: var(--accent-dark); }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .hero { padding: 44px 0 28px; }
+      .grid { grid-template-columns: 1fr; gap: 16px; padding-bottom: 48px; }
+      .card-body { padding: 18px 20px 20px; }
+      .site-link { padding: 7px 12px; font-size: 0.85rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://amart.pk/" aria-label="Amart home">A<span>mart</span></a>
+      <a class="site-link" href="https://amart.pk/" target="_blank" rel="noopener">Visit amart.pk →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Amart Blog</span>
+        <h1>Smart Home &amp; Lifestyle Guides for Pakistan</h1>
+        <p>Simple, practical ideas to organise, clean and upgrade your home without overspending.</p>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Blog guides">
+      <div class="grid">
+
+        <!-- 1. Oil & haldi stains -->
+        <article class="card">
+          <figure class="card-media">
+            <img src="images/removing-oil-haldi-stains-pakistani-kitchens-card.webp" alt="Hand wiping a turmeric stain off a white marble kitchen countertop with a teal microfiber cloth, with a scrub brush, sponge and silicone scrubber nearby" width="1200" height="720" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <h2>Removing Stubborn Oil and Haldi Stains in Pakistani Kitchens: Tools That Actually Work</h2>
+            <p>Easy cleaning tools that lift greasy and yellow stains from everyday kitchen surfaces.</p>
+            <a class="btn" href="removing-oil-haldi-stains-pakistani-kitchens.html">Read Guide →</a>
+          </div>
+        </article>
+
+        <!-- 2. Skincare & makeup organising -->
+        <article class="card">
+          <figure class="card-media">
+            <img src="images/organising-skincare-makeup-humid-pakistan-card.webp" alt="Tidy dressing table with an acrylic makeup organiser, skincare bottles, a brush holder and a round mirror beside a sunlit window" width="1200" height="720" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <h2>Organising Skincare, Makeup &amp; Grooming Essentials in Humid Pakistani Weather (Karachi &amp; Lahore Guide)</h2>
+            <p>Smart storage ideas to keep your beauty products tidy, dry and easy to reach.</p>
+            <a class="btn" href="organising-skincare-makeup-humid-pakistan.html">Read Guide →</a>
+          </div>
+        </article>
+
+        <!-- 3. Rent-friendly upgrades -->
+        <article class="card">
+          <figure class="card-media">
+            <img src="images/rent-friendly-home-upgrades-pakistan-card.webp" alt="Adhesive wall hooks holding a tote bag, a jacket and keys beside a door with a rubber door stopper at the bottom" width="1200" height="720" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <h2>Rent-Friendly Home Upgrades in Pakistan: Adhesive Hooks, Door Stoppers &amp; No-Drill Fixes for Flats</h2>
+            <p>Upgrade your rented flat in minutes with fixes that leave no marks on the walls.</p>
+            <a class="btn" href="rent-friendly-home-upgrades-pakistan.html">Read Guide →</a>
+          </div>
+        </article>
+
+        <!-- 4. Drawing room makeover -->
+        <article class="card">
+          <figure class="card-media">
+            <img src="images/affordable-drawing-room-makeover-pakistan-card.webp" alt="Cosy Pakistani drawing room with a beige sofa, wooden coffee table, side table lamp, framed wall decor and a plant" width="1200" height="720" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <h2>Affordable Drawing Room Makeover in Pakistan: Lamps, Wall Accents &amp; Table Pieces Under Rs. 3,000</h2>
+            <p>Give your drawing room a fresh, stylish look with small budget-friendly touches.</p>
+            <a class="btn" href="affordable-drawing-room-makeover-pakistan.html">Read Guide →</a>
+          </div>
+        </article>
+
+        <!-- 5. Educational toys -->
+        <article class="card">
+          <figure class="card-media">
+            <img src="images/best-educational-toys-gifts-kids-pakistan-card.webp" alt="Educational toys on a play mat including wooden blocks, a shape sorter, stacking rings, a tracing book and a wrapped gift box" width="1200" height="720" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <h2>Best Educational Toys &amp; Gifts for Kids in Pakistan: Screen-Free Ideas for Birthdays &amp; Eid</h2>
+            <p>Fun, screen-free gift ideas that help children learn while they play.</p>
+            <a class="btn" href="best-educational-toys-gifts-kids-pakistan.html">Read Guide →</a>
+          </div>
+        </article>
+
+        <!-- 6. Kitchen countertops -->
+        <article class="card">
+          <figure class="card-media">
+            <img src="images/mess-free-pakistani-kitchen-countertops-card.webp" alt="Tidy kitchen counter with a glass oil dispenser, a spoon rest and a dish rack beside the sink" width="1200" height="720" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <h2>Mess-Free Pakistani Kitchen Countertops: Oil Dispensers, Spoon Rests &amp; Dish Racks That Save Space</h2>
+            <p>Keep your kitchen counter clean and clutter-free with a few space-saving essentials.</p>
+            <a class="btn" href="mess-free-pakistani-kitchen-countertops.html">Read Guide →</a>
+          </div>
+        </article>
+
+        <!-- 7. Almirah space -->
+        <article class="card">
+          <figure class="card-media">
+            <img src="images/double-almirah-space-pakistan-card.webp" alt="Open wooden almirah with clothes on hangers, folded clothes in storage boxes and organised shelves in a bedroom" width="1200" height="720" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <h2>Double Your Almirah Space in Pakistan: Foldable Boxes, Hangers &amp; Seasonal Blanket Organizers</h2>
+            <p>Simple organisers that fit more into your almirah and keep everything neat.</p>
+            <a class="btn" href="double-almirah-space-pakistan.html">Read Guide →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0;">
+        &copy; 2026 Amart. All rights reserved. &nbsp;·&nbsp;
+        <a href="https://amart.pk/" target="_blank" rel="noopener">amart.pk</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
